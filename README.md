@@ -93,3 +93,6 @@ Planned improvements:
 - Add email or Slack-style alerts
 - Add GitHub Actions linting
 - Expand topology with VLANs and switching
+
+
+<img width="2551" height="1241" alt="image" src="https://github.com/user-attachments/assets/ba701ff3-2c5f-434f-b7fd-fa567243864a" />
