@@ -1,0 +1,128 @@
+==== [2026-05-21 22:28:40] Router1 BACKUP CONFIG ====
+
+Building configuration...
+
+Current configuration : 3541 bytes
+!
+version 17.16
+service timestamps debug datetime msec
+service timestamps log datetime msec
+!
+hostname Router1
+!
+boot-start-marker
+boot-end-marker
+!
+!
+no aaa new-model
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+ip domain name ! REDACTED SENSITIVE LINE
+ip cef
+login on-success log
+no ipv6 cef
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+! REDACTED SENSITIVE LINE
+!
+!
+! REDACTED SENSITIVE LINE
+!
+!
+memory free low-watermark processor 79983
+!
+!
+spanning-tree mode rapid-pvst
+!
+!
+! REDACTED SENSITIVE LINE
+!
+!
+!
+!
+!
+! 
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+interface Loopback1
+ ip address 10.255.0.1 255.255.255.255
+!
+interface Ethernet0/0
+ ip address dhcp
+!
+interface Ethernet0/1
+ description directly connected to port ethernet0/0 on Router2
+ ip address 10.0.12.1 255.255.255.252
+!
+interface Ethernet0/2
+ description directly connected to port ethernet0/1 on Router3
+ ip address 10.0.13.1 255.255.255.252
+!
+interface Ethernet0/3
+ no ip address
+!
+router ospf 1
+ router-id 1.1.1.1
+ network 10.0.12.0 0.0.0.3 area 0
+ network 10.0.13.0 0.0.0.3 area 0
+ network 10.255.0.1 0.0.0.0 area 0
+ default-information originate
+!
+ip forward-protocol nd
+ip forward-protocol udp
+!
+!
+ip http server
+ip http secure-server
+ip ssh bulk-mode 131072
+no logging btrace
+!
+!
+!
+control-plane
+!
+!
+!
+line con 0
+ logging synchronous
+line aux 0
+line vty 0 4
+ login local
+ transport input ssh
+!
+!
+!
+!
+end
